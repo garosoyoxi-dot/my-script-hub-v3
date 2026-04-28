@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOROKI x POPPY HUB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #000; color: white;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://wallpapercave.com/wp/wp3977501.jpg');
+            background-attachment: fixed; background-size: cover; background-position: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s;
+        }
+        .category-title { border-left: 4px solid #ef4444; padding-left: 10px; margin: 20px 0; font-weight: bold; color: #3b82f6; }
+        .music-btn { background: rgba(255,255,255,0.1); border: 1px solid #444; transition: 0.2s; }
+        .music-btn:hover { background: #ef4444; color: white; transform: scale(1.05); }
+    </style>
+</head>
+<body class="p-5 md:p-10 pb-32">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <h1 class="text-5xl font-black italic">TODOROKI <span class="text-red-500">PLAYTIME</span></h1>
+            <p class="text-blue-400 font-bold mt-2">นักร้องเบอร์ 1 ในกัมพูชา (TikTok)</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl mb-10 border-blue-500/30">
+            <h2 class="text-center text-xl font-bold mb-4 text-white uppercase tracking-widest">🎵 Poppy Playtime Music Board</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button onclick="playMusic('jRRe5vOAL_A')" class="music-btn p-3 rounded-lg text-xs">ฮักกี้ วักกี้</button>
+                <button onclick="playMusic('vYI8-mGfS0k')" class="music-btn p-3 rounded-lg text-xs">มัมมี่ ลองเลกส์</button>
+                <button onclick="playMusic('fS9Z95rI0H4')" class="music-btn p-3 rounded-lg text-xs">สมายลิ่ง ครีตเตอร์</button>
+                <button onclick="playMusic('iP_8Z6vP7Y0')" class="music-btn p-3 rounded-lg text-xs">เปียโนซอรัส</button>
+                <button onclick="playMusic('09u1lK_Zq-Q')" class="music-btn p-3 rounded-lg text-xs">ยานาบี้ (Bunzo)</button>
+                <button onclick="playMusic('kO07N_N9Sow')" class="music-btn p-3 rounded-lg text-xs">โดอี้ (DogDay)</button>
+                <button onclick="playMusic('O8V8GvV1P_w')" class="music-btn p-3 rounded-lg text-xs">ไนแมร์ สมายลิ่ง</button>
+                <button onclick="stopMusic()" class="bg-red-600 p-3 rounded-lg text-xs font-bold text-white">⏹️ หยุดเพลง</button>
+            </div>
+            <div id="player" class="hidden"></div>
+        </div>
+
+        <div id="script-container">
+            </div>
+
+        <footer class="mt-20 text-center text-gray-500 text-sm">
+            <p>🔥 นักร้องเบอร์ 1 ในกัมพูชา 🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        // ข้อมูลสคริปต์แยกหมวดหมู่
+        const categories = [
+            {
+                title: "GROUP A: GENERAL SCRIPTS (สคริปต์ทั่วไป)",
+                items: [
+                    { name: "Bypasok Script", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/eikikrkr-ux/bypasok/refs/heads/main/ok"))()` },
+                    { name: "Universal Emote", code: `loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-7yd7-I-Emote-Script-48024"))()` },
+                    { name: "WallHop V2", code: `loadstring(game:HttpGet('https://raw.githubusercontent.com/ScpGuest666/Random-Roblox-script/refs/heads/main/Roblox%20WallHop%20V2%20script'))()` }
+                ]
+            },
+            {
+                title: "GROUP B: HUB SCRIPTS (รวมศูนย์สคริปต์)",
+                items: [
+                    { name: "Rael Hub", code: `loadstring(game:HttpGet"https://raw.githubusercontent.com/Laelmano24/Rael-Hub/main/main.txt")()` },
+                    { name: "Yoxi Hub", code: `loadstring(game:HttpGet("https://yoxi-hub.ru/api/loader"))()` },
+                    { name: "Meobeo Hub", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/meobeo8/a/a/a"))()` }
+                ]
+            },
+            {
+                title: "GROUP C: SPECIAL & ENCRYPTED (สคริปต์พิเศษ)",
+                items: [
+                    { name: "Murder Mystery 2", code: `loadstring(game:HttpGet("https://raw.githubusercontent.com/xv3gasx/Murder-Mystery-2/refs/heads/main/Release.lua"))()` },
+                    { name: "Arceus X Fly", code: `loadstring("\\108\\111\\97\\100\\115\\116\\114\\105\\110\\103\\40...")()` },
+                    { name: "Special Key Script", code: `loadstring(game:HttpGet("https://pastebin.com/raw/emQQazUR"))() -- Key: Rart-gFDD-gG23` },
+                    { name: "Jnkie API", code: `loadstring(game:HttpGet("https://api.jnkie.com/api/v1/luascripts/..."))()` },
+                    { name: "Special Pastebin", code: `loadstring(game:HttpGet("https://pastebin.com/raw/d8MpLcjB"))()` }
+                ]
+            }
+        ];
+
+        const container = document.getElementById('script-container');
+        categories.forEach(cat => {
+            let html = `<h2 class="category-title text-xl uppercase tracking-tighter">${cat.title}</h2>`;
+            html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">`;
+            cat.items.forEach(item => {
+                html += `
+                    <div class="glass-card p-5 rounded-xl">
+                        <h3 class="font-bold mb-3 text-sm text-gray-200">${item.name}</h3>
+                        <button onclick="navigator.clipboard.writeText('${item.code}'); alert('ก๊อปปี้แล้ว!')" 
+                                class="w-full py-2 bg-gradient-to-r from-red-600 to-blue-600 rounded-lg text-xs font-bold uppercase">
+                            📋 Copy Script
+                        </button>
+                    </div>`;
+            });
+            html += `</div>`;
+            container.innerHTML += html;
+        });
+
+        // ระบบเพลง YouTube
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', { height: '0', width: '0', videoId: '', events: { 'onReady': onPlayerReady } });
+        }
+        function onPlayerReady(event) { /* พร้อมใช้งาน */ }
+        function playMusic(id) {
+            player.loadVideoById(id);
+            player.playVideo();
+        }
+        function stopMusic() { player.stopVideo(); }
+    </script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
+
